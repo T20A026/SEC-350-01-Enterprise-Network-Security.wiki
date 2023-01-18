@@ -23,7 +23,7 @@
 - *set nat source rule 10 source address IPADDRESS/MASK* is used to set the internal network/address to be forwarded\
 - *set nat source rule 10 translation adddress masquerade* is used to set the NAT type to masquerading\
 
-#Configuring RSYSLOG
+# Configuring RSYSLOG
 ### Basic configuration of rsyslog:\
 - Install rsyslog on rocky devices with *yum install rsyslog*\
 - Allowing port 514 through linux firewall with firewall-cmd *firewall-cmd --permanent --add-port=514/TCP* + *firewall-cmd --permanent --add-port=514/UDP*\
