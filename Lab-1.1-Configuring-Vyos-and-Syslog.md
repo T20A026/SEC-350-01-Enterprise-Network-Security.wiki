@@ -1,33 +1,33 @@
 # Vyos basic configuration:
 ### Basic commands:
-- *configure* enables config mode to allow for changes to the device to bee made\
-- *commit* commits the changes made to the config of the device, and patches it to running mode\
-- *save* Saves the running config for startup\
+- *configure* enables config mode to allow for changes to the device to bee made
+- *commit* commits the changes made to the config of the device, and patches it to running mode
+- *save* Saves the running config for startup
 - *exit* to leave config mode and enter the basic cmd of the VYOS OS
 
 *******
 
 ### Configuring IP's and Interfaces
-- *Show interfaces* can be used to list all hardware interfaces, there mac, and what IP mode they are in \
-- *delete interfaces Ethernet xxxx address dhcp* using this with xxxx being the interface name, you can remove dhcp configs from interfaces if necessary\
-- *set interfaces ethernet xxx description yyy* allows you to change interface names xxx to the description specified in yyy\
-- *set interfaces ethernet xxx address IPADDRESS/MASK* sets the address manual to the interface xxx\
+- *Show interfaces* can be used to list all hardware interfaces, there mac, and what IP mode they are in 
+- *delete interfaces Ethernet xxxx address dhcp* using this with xxxx being the interface name, you can remove dhcp configs from interfaces if necessary
+- *set interfaces ethernet xxx description yyy* allows you to change interface names xxx to the description specified in yyy
+- *set interfaces ethernet xxx address IPADDRESS/MASK* sets the address manual to the interface xxx
 - *set protocols  static route 0.0.0.0/0 next-hop IPADDRESS* sets a static default route for the device
 
 ***
 
 ### Configuring NAT:
-- The following commands are used to configure NAT:\
-- *set nat source rule 10 description "DESCRIPTION OF NAT ROUTE"*\
-- *set nat source rule 10 outbound-interface XXX* where XXX is the outbound interface for the router\
-- *set nat source rule 10 source address IPADDRESS/MASK* is used to set the internal network/address to be forwarded\
-- *set nat source rule 10 translation adddress masquerade* is used to set the NAT type to masquerading\
+- The following commands are used to configure NAT:
+- *set nat source rule 10 description "DESCRIPTION OF NAT ROUTE"*
+- *set nat source rule 10 outbound-interface XXX* where XXX is the outbound interface for the router
+- *set nat source rule 10 source address IPADDRESS/MASK* is used to set the internal network/address to be forwarded
+- *set nat source rule 10 translation adddress masquerade* is used to set the NAT type to masquerading
 
 # Configuring RSYSLOG
-### Basic configuration of rsyslog:\
-- Install rsyslog on rocky devices with *yum install rsyslog*\
-- Allowing port 514 through linux firewall with firewall-cmd *firewall-cmd --permanent --add-port=514/TCP* + *firewall-cmd --permanent --add-port=514/UDP*\
+### Basic configuration of rsyslog:
+- Install rsyslog on rocky devices with *yum install rsyslog*
+- Allowing port 514 through linux firewall with firewall-cmd *firewall-cmd --permanent --add-port=514/TCP* + *firewall-cmd --permanent --add-port=514/UDP*
 - Test to see if this worked after restarting firewall.d using systemctl with *netstat -tupan | grep 514*
-- For the server side, open the default config file located at /etc/rsyslog.conf and comment the UDP and TCP syslog reception lines\ 
+- For the server side, open the default config file located at /etc/rsyslog.conf and comment the UDP and TCP syslog reception lines
 - For the client side edit /etc/rsyslog.d/FILENAME.conf and append the following: user.notice @SERVERIP with "@" setting the mode to UDP
-- Run *logger -t test TESTTEXTFORLLOG* to run a test and check to see if that text is stored in /var/log/messages to make sure the logger is functioning\
+- Run *logger -t test TESTTEXTFORLLOG* to run a test and check to see if that text is stored in /var/log/messages to make sure the logger is functioning
