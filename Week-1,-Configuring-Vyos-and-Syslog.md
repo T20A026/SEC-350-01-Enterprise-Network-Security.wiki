@@ -23,7 +23,11 @@
 - *set nat source rule 10 source address IPADDRESS/MASK* is used to set the internal network/address to be forwarded
 - *set nat source rule 10 translation adddress masquerade* is used to set the NAT type to masquerading
 
-# Configuring RSYSLOG
+***
+
+### Configure rsyslog on Vyos:
+- Use *set system syslog host XXX.XXX.XXX.XXX facility authpriv level info* with XXX as the server IP, to enable authlogging to rsyslog
+# Configuring RSYSLOG on Server and Client
 ### Basic configuration of rsyslog:
 - Install rsyslog on rocky devices with *yum install rsyslog*
 - Allowing port 514 through linux firewall with firewall-cmd *firewall-cmd --permanent --add-port=514/TCP* + *firewall-cmd --permanent --add-port=514/UDP*
@@ -31,4 +35,4 @@
 - For the server side, open the default config file located at /etc/rsyslog.conf and comment the UDP and TCP syslog reception lines
 - For the client side edit /etc/rsyslog.d/FILENAME.conf and append the following: user.notice @SERVERIP with "@" setting the mode to UDP
 - Run *logger -t test TESTTEXTFORLLOG* to run a test and check to see if that text is stored in /var/log/messages to make sure the logger is functioning
-- Use *set system syslog host XXX.XXX.XXX.XXX facility authpriv level info* with XXX as the server IP, to enable authlogging to rsyslog
+
