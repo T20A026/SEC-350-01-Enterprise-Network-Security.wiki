@@ -21,7 +21,7 @@
 - *set nat source rule 10 description "DESCRIPTION OF NAT ROUTE"*
 - *set nat source rule 10 outbound-interface XXX* where XXX is the outbound interface for the router
 - *set nat source rule 10 source address IPADDRESS/MASK* is used to set the internal network/address to be forwarded
-- *set nat source rule 10 translation adddress masquerade* is used to set the NAT type to masquerading
+- *set nat source rule 10 translation address masquerade* is used to set the NAT type to masquerading
 
 ***
 
