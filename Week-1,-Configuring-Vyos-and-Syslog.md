@@ -25,6 +25,13 @@
 
 ***
 
+## Configure DNS Forwarding
+- Use **set service rorwading listen-address XXXXXX** with x as the gateway address for the network you are forwarding on your firewall
+- Use **set service dns forwarding allow-from XXXXXX** with x as the network address or specific address that you want to forward
+- Use **set service dns forward system** to start the service
+
+***
+
 ### Configure rsyslog on Vyos:
 - Use *set system syslog host XXX.XXX.XXX.XXX facility authpriv level info* with XXX as the server IP, to enable authlogging to rsyslog
 # Configuring RSYSLOG on Server and Client
