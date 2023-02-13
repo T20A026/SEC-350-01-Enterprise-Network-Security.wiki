@@ -43,4 +43,8 @@
 - For the client side edit /etc/rsyslog.d/FILENAME.conf and append the following: user.notice @SERVERIP with "@" setting the mode to UDP
 - Run *logger -t test TESTTEXTFORLLOG* to run a test and check to see if that text is stored in /var/log/messages to make sure the logger is functioning
 
+## Configuring Routing on Vyos:
+- Use ```set protocol rip interface XXX netwokr XXX``` to configure RIP routing on vyos router between each other </br>
+- Use ```set protocols static route 0.0.0.0/0 next-hop X.X.X.X``` to configure a default static route on the router </br>
+
 
