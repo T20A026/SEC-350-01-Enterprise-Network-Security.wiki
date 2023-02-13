@@ -1,7 +1,6 @@
-## Commands used for the following updates are outlined in Week 1 Vyos overview
+Commands used for the following updates are outlined in Week 1 Vyos overview
 # FW01
 ## Firewall fw01 Changes:
-## Created firewalls With default drop all </br>
 ### DMZ-to-LAN 
 - Allow established
 - Allow 1514, and 1515 to 172.16.200.10 (Wazuh)
@@ -21,6 +20,7 @@ Protocol Changes:
 ### Routing
 - Rip interface eth2 to 172.16.50.0/29 (DMZ)
 - Default Route to 10.0.17.2
+
 
 # FWMGMT
 ## Firewall changes:
