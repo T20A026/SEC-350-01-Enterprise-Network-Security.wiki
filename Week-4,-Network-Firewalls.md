@@ -1,4 +1,6 @@
 Commands used for the following updates are outlined in Week 1 Vyos overview
+## Week 4
+This wee we configured FW01 and FWMGMT to enable segmentation from the LAN WAN and DMZ networks to the MGMT network. We made changes to retain web connectivity internally, allow ssh from mgmt systems, and allow Wazuh monitoring from web01 to our wazah server. I had trouble with resolving the wazuh system from my mgmt01 system, and spend a good deal of time hunting an issue for it to be a typo in my firewall config. 
 # FW01
 ## Firewall fw01 Changes:
 ### DMZ-to-LAN 
