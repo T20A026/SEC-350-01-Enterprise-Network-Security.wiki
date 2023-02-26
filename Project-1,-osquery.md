@@ -1,6 +1,8 @@
 # osquery integration 
 ## with wazuh, on a REHL linux agent
 
+Partner: David
+
 Step 1: Install OS query on the Host </br>
 
 Starting with the host system, web01, assuming its rocky:
