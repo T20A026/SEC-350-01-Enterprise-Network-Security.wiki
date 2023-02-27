@@ -2,7 +2,9 @@
 ## with wazuh, on a REHL linux agent
 
 Partner: David
+
 Submission Video: https://drive.google.com/file/d/167yj4o-rfjr6zImtqEBf-YpOrwOXxqXa/view?usp=sharing 
+
 Step 1: Install OS query on the Host </br>
 
 Starting with the host system, web01, assuming its rocky:
