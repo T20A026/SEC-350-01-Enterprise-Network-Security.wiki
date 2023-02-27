@@ -11,6 +11,9 @@
         addresses: [172.16.50.2]
   version: 2
 ```
+## Passwordless User:
+- Use the following line for creating a passwordless user
+```sudo useradd -mk /etc/skel -s /bin/bash -d /home/jump-abijah jump-abijah```
 
 ## Passwordless SSH:
 - First on the client run "ssh-keygen" and follow the prompts to create an SSH pair, and name them
