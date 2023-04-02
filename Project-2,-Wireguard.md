@@ -31,6 +31,10 @@ systemctl status wg-quick@wg0.service
 ```
 
 The Client Public key, is to be used in the [Peer] section of the server configuration
+
 The Client Private key is in the [Interface] section of the client configuration
+
 The Server Public key, is to be used in the [Peer] section of the Client configuration
-The Server Private Key is to be used in the [Interface] section of theServer Configuration
+
+The Server Private Key is to be used in the [Interface] section of the Server Configuration
+
