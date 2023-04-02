@@ -30,6 +30,8 @@ systemctl restart wg-quick@wg0.service
 systemctl status wg-quick@wg0.service
 ```
 
+***
+
 The Client Public key, is to be used in the [Peer] section of the server configuration
 
 The Client Private key is in the [Interface] section of the client configuration
