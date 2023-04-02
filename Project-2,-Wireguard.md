@@ -1,11 +1,36 @@
 ## WireGuard for remote RDP
 
 Client Config: [Client Config](https://github.com/T20A026/SEC-350-01-Enterprise-Network-Security/blob/main/wireguardClient.conf)
+```
+[Interface]
+PrivateKey = 
+Address = 192.168.0.2/24
 
+[Peer]
+PublicKey = 
+AllowedIPs = 0.0.0.0/1, 128.0.0.0/1
+Endpoint = 10.0.17.111:51820
+PersistentKeepalive = 21
+```
 Notes: The Routing Lines in this file, are configured to route RDP traffic on 3389 to the MGMT system at 172.16.200.11. Also change the port used if not default
 
 Server Config: [Server Config](https://github.com/T20A026/SEC-350-01-Enterprise-Network-Security/blob/main/wireguardServer.conf)
+```
+[Interface]
+PrivateKey = 
+Address = 192.168.0.1/24
+ListenPort = 51820
+PreUp = sysctl -w net.ipv4.ip_forward=1
+PreUp = iptables -t nat -A PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389
+PreUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -t nat -D PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389
 
+[Peer]
+PublicKey = 
+AllowedIPs = 192.168.0.2/32
+PersistentKeepalive = 21
+```
 Notes: Change the Public address, and the port used here
 
 ***
