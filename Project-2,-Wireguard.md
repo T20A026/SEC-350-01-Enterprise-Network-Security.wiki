@@ -31,7 +31,7 @@ PublicKey =
 AllowedIPs = 192.168.0.2/32
 PersistentKeepalive = 21
 ```
-Notes: Change the Public address, and the port used here
+Notes: Change the Public address, and the port used here, in the [Peer] section
 
 ***
 
