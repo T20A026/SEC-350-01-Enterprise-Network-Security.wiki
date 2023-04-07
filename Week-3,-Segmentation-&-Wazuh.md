@@ -8,3 +8,8 @@
 - Wazuh web UI features a section where you enter the host information for the client, and server, and then it gives you a per-generated command to install and configure the Wazuh agent for that specific OS. 
 - After this the two linked up and I was able to read logs including a purposely failed ssh attempt.
 - **NOTE:** the wazuh agent files are stored in /var/ossec/etc/ on web01
+
+## Usefull Wazuh Commands:
+
+Remove agent via cli:
+```/var/ossec/bin/manage_agents -r 001``` Where 001 is the agent ID in the Agent list of the Web GUI
