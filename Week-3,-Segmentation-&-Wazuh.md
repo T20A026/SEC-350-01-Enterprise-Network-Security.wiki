@@ -11,5 +11,12 @@
 
 ## Usefull Wazuh Commands:
 
-Remove agent via cli:
-```/var/ossec/bin/manage_agents -r 001``` Where 001 is the agent ID in the Agent list of the Web GUI
+Remove agent via cli (on Wazuh):
+
+```/var/ossec/bin/manage_agents -r 001``` Where 001 is the agent ID in the Agent
+
+```/var/ossec/bin/agent_groups -a -g debian``` Creates a new Group named "Debian"
+
+```/var/ossec/bin/agent_groups -a -i ID -g GROUP``` to add Agent to Group
+
+```/var/ossec/bin/agent_groups -4 -i ID -g GROUP``` to remove Agent from Group
